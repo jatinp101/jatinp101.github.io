@@ -53,6 +53,8 @@
         "C",
         "C++",
         "Java",
+        "Python",
+        "MIPS Assembly",
         "JavaScript",
         "JSON",
         "MATLAB",
@@ -65,7 +67,8 @@
         "Semantic UI React",
         "NoSQL",
         "SQL",
-        "Verilog"
+        "Verilog",
+        "SystemVerilog"
       ]
     },
     {
@@ -112,24 +115,26 @@
       "endDate": "Present",
       "gpa": "",
       "courses": [
-        "EE 260 Intro to Digital Design",
+        "EE 260: Intro to Digital Design",
+        "EE 345: Linear Algebra & Machine Learning",
         "EE 367/L: Computer Data Structures & Algorithms",
+        "EE 361/L: Digital Systems & Computer Design",
         "EE 468 Intro to Operating Systems",
         "ICS 314: Software Engineering I",
         "ICS 321: Database Systems I",
         "ICS 414: Software Engineering II",
-        "ICS 451 Data Networks"
+        "ICS 451: Data Networks"
       ]
     }
   ],
   "work": [
     {
       "company": "STAR at UH Manoa",
-      "position": "Assistant Front End Developer",
+      "position": "Front End Developer",
       "website": "http://star.hawaii.edu",
       "startDate": "2020-01-09",
       "endDate": "Present",
-      "summary": "Assist front end developers with current projects."
+      "summary": "Assist lead developer with current projects."
     },
     {
       "company": "Kapiolani Community College STEM Center",
@@ -141,6 +146,16 @@
     }
   ],
   "volunteer": [
+    {
+      "organization": "Collaborative Software Development Laboratory",
+      "position": "Research Assistant",
+      "website": "https://csdl.ics.hawaii.edu/",
+      "startDate": "2021-01-09",
+      "endDate": "2021-12-17",
+      "summary": "Assist Dr.Philip Johnson in research in Software Engineering.",
+      "highlights": [
+      ]
+    },
     {
       "organization": "Hawaii Advanced Technology Society (HATS)",
       "website": "",
