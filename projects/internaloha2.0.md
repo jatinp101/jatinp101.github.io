@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/internshipListingInternAloha.png
+image: images/internaloha-fall-2021.png
 title: InternAloha 2.0 Revamping Scrapers
 permalink: projects/internaloha-2-0
 # All dates must be YYYY-MM-DD format!
@@ -42,4 +42,8 @@ Link to essay: <a href="https://csdl.ics.hawaii.edu/techreports/2021/21-03/21-03
 ### Youtube video on InternAloha 2.0:
 
 <iframe width="420" height="345" src="https://www.youtube.com/embed/U2Rmrr2908M"></iframe>
+
+### Poster on InternAloha 2.0:
+
+<img class="ui centered large image" src="../images/internaloha-fall-2021.png">
 
