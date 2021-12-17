@@ -41,5 +41,5 @@ Link to essay: <a href="https://csdl.ics.hawaii.edu/techreports/2021/21-03/21-03
 
 ### Youtube video on InternAloha 2.0:
 
-<iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0"width="788.54" height="443" type="text/html" src="https://www.youtube.com/embed/U2Rmrr2908M?autoplay=0&fs=0&iv_load_policy=3&showinfo=0&rel=0&cc_load_policy=0&start=0&end=0&origin=https://youtubeembedcode.com"><div><small><a href="https://youtubeembedcode.com/en">youtubeembedcode en</a></small></div><div><small><a href="http://www.mysmiley.net">http://www.mysmiley.net</a></small></div></iframe>
+<iframe width="420" height="345" src="https://www.youtube.com/embed/U2Rmrr2908M"></iframe>
 
