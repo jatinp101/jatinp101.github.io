@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Jatin Pandya",
-    "label": "Student",
+    "label": "Alumni",
     "picture": "https://jatinp101.github.io/images/JatinPadya (1).jpg",
     "email": "jatinp@hawaii.edu",
     "phone": "",
     "website": "https://jatinp101.github.io",
-    "summary": "I am studying for a B.S. in Computer Engineering in the Department of Electrical and Computer Engineering at the University of Hawaii. I expect to graduate in Spring, 2022.",
+    "summary": "I am a B.S. in Computer Engineering graduate from the Department of Electrical and Computer Engineering at the University of Hawaii.",
     "location": {
       "address": "",
       "postalCode": "96822",
@@ -29,12 +29,12 @@
   },
   "interests": [
     {
-      "name": "Software Engineering",
+      "name": "Hardware Engineering",
       "keywords": [
       ]
     },
     {
-      "name": "Cybersecurity",
+      "name": "Computer Architecture",
       "keywords": [
       ]
     },
@@ -109,16 +109,22 @@
     },
     {
       "institution": "University of Hawaii, Honolulu, HI",
-      "area": "Computer Engineering (expected Spring, 2022)",
+      "area": "Computer Engineering (Graduated Spring, 2022)",
       "studyType": "B.S.",
       "startDate": "2020-01-13",
-      "endDate": "Present",
-      "gpa": "",
+      "endDate": "2022-05-13",
+      "gpa": "3.55",
       "courses": [
+        "EE 211: Circuit Analysis I",
+        "EE 213: Circuit Analysis II",
         "EE 260: Intro to Digital Design",
+        "EE 315: Systems and Signals",
+        "EE 323/L: Microelectronic Circuits",
+        "EE 342: Probability and Statistics for Electrical Engineers",
         "EE 345: Linear Algebra & Machine Learning",
-        "EE 367/L: Computer Data Structures & Algorithms",
         "EE 361/L: Digital Systems & Computer Design",
+        "EE 367/L: Computer Data Structures & Algorithms",
+        "EE 371: Engineering Electromagnetics I",
         "EE 468 Intro to Operating Systems",
         "ICS 314: Software Engineering I",
         "ICS 321: Database Systems I",
@@ -133,7 +139,7 @@
       "position": "Front End Developer",
       "website": "http://star.hawaii.edu",
       "startDate": "2020-01-09",
-      "endDate": "Present",
+      "endDate": "2022-05-13",
       "summary": "Assist lead developer with current projects."
     },
     {
@@ -178,6 +184,12 @@
     }
   ],
   "awards": [
+    {
+      "title": "Dean's List Fall 2021 UHM",
+      "date": "2021",
+      "awarder": "University of Hawaii at Manoa",
+      "summary": "Awarded to students who recieved a 3.5+ gpa for the semester of Fall 2021."
+    },
     {
       "title": "Dean's List 2019 KCC ",
       "date": "2019",
