@@ -15,7 +15,7 @@ summary: Turns messy purchase orders from emails and PDFs into sales orders, and
 
 *This project is in progress. The results below are from 29 December 2026.*
 
-Trade customers don't order in product codes. They write "3 boxes of M10 BZP nuts", and someone has to know that means 300 of `NUT-M10-ZP`. I'm building a pipeline that reads purchase orders from emails and PDFs, works out what was ordered, and prepares a sales order. When it isn't sure, it holds the order for a person.
+Trade customers don't order in product codes. They write "3 boxes of M10 BZP nuts", and someone has to know that means 300 of `NUT-M10-ZP`. I'm building a pipeline that reads purchase orders from emails and PDFs, works out what was ordered, and creates a sales order. When it isn't sure, it holds the order for a person.
 
 <ol class="flow" style="--stops: 4">
   <li>Email or PDF</li>
@@ -26,70 +26,61 @@ Trade customers don't order in product codes. They write "3 boxes of M10 BZP nut
 
 ## What makes an order messy
 
-I generated 60 test orders against a catalogue of 74 plumbing, fixings and electrical products, along with an answer key. The orders mix several kinds of line:
+I generated 60 test orders against a catalogue of 74 plumbing, fixings and electrical products, along with an answer key. I use 40 for development and keep 20 aside for final scoring. The orders mix several kinds of line:
 
 - **Product codes and clean descriptions**, which should be easy.
 - **Trade shorthand**, such as "M12x50 SS bolts" for a stainless steel hex bolt.
 - **Typos**, such as "Copper end feed eblow 28mm 90 degere".
 - **Boxes**, where the quantity depends on the pack size.
-- **Late corrections**, such as "Sorry, one change: make the 22mm 90 elbows 55 instead of 50."
+- **Late corrections**, such as "Sorry, one change: make the 28mm 90 elbows 25 instead of 20."
 - **Lines nobody could resolve**, because a detail is missing or the product isn't in the catalogue. The right answer is to ask a person.
 
-## Starting without AI
+## Reading the order
 
-The first extractor uses only regular expressions, to show what an LLM would need to improve on. It handled 34% of lines correctly on the development orders.
+I built two ways to read an order. The first uses only regular expressions, to show what an LLM would need to improve on. The second gives the document to an LLM, which returns the order lines in a fixed structure.
 
-Its most worrying mistake was the late correction. In one of the separate orders I keep for final scoring, it read line by line, saw 50 elbows, missed the change to 55, and passed the order with full confidence. A held order costs someone a few minutes, but a wrong order that looks right can go all the way to the customer.
+The LLM doesn't choose the product. Ordinary code does that, so every match can be traced and tested. The code also checks that each line and product code the LLM returns is really in the document. That helps if a document contains hidden instructions, because a line the LLM was tricked into adding won't match the text.
 
-## Adding the LLM
+## Matching the product
 
-The LLM has one job: read the document and return the order lines in a fixed structure. It doesn't choose the product. Ordinary code does that by comparing each line with the catalogue, so every match can be traced and tested.
+My first matcher picked the product with the most similar spelling. With the LLM reading the orders, only 2 of 40 went through without a person. Most of the lines held needlessly were trade shorthand, because "M12x50 SS bolts" doesn't look much like "Hex bolt M12 x 50mm stainless steel A2".
 
-The code also checks the LLM's work. An order goes to review if:
-
-- a line or product code isn't in the original document
-- a product code contradicts its description
-- two products match almost equally well
-- the LLM fails to give a usable answer after one retry
-
-These checks also help if a document contains hidden instructions, because a line the LLM was tricked into adding won't match the text.
+Accepting weaker matches would have let wrong products through, since M16 and M12 bolts look almost the same as text. So I replaced similarity with a stricter rule: **a product matches only if it has every size and word the customer wrote, and no other product does.** Shorthand is translated first, and small spelling slips are corrected, but never in sizes. If several products fit, or none, a person decides.
 
 ## Results so far
 
 | Development set: 40 orders, 149 lines | Regex | LLM |
 |---|---|---|
-| Lines handled correctly | 50 (34%) | 96 (64%) |
-| Lines missed or given the wrong quantity | 50 | 0 |
-| Lines sent to review needlessly | 49 | 53 |
-| Orders passed with no human | 3 | 2 |
-| Passed orders that were wrong | 1 | 0 |
+| Lines handled correctly | 98 (66%) | 147–149 (99–100%) |
+| Orders passed with no human | 23 | 23–24 |
+| Passed orders that were wrong | 7 | 0 |
 
-A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review.
+A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review. The LLM figures are the range over six runs.
 
-The LLM caught seven of the eight late corrections and sent the eighth to review. Every line it didn't handle correctly was held for a person, so none of its mistakes would have reached a customer.
+Both versions use the new matcher and pass about the same number of orders. The difference is that 7 of the regex version's 23 were wrong. In one, it read "twenty" elbows, missed the later change to 25, and passed the order anyway. A held order costs someone a few minutes, but a wrong order that looks right can go all the way to the customer.
 
-It still passes only 2 orders out of 40. One doubtful line holds the whole order, because a part-created order is harder to fix than one that hasn't started. Better reading alone doesn't get many more orders through.
+24 is also the most that should go through. The other 16 orders each contain a line that nobody could resolve without asking the customer.
 
-## The bottleneck moved
+**I expect lower scores on real orders.** The test orders are generated from templates, and I wrote the shorthand table knowing those templates, so shorthand it hasn't seen is still untested. The PDFs also contain real text instead of scans.
 
-Of the 53 lines held needlessly, 47 were written in trade shorthand. The matcher compares spelling, and "M12x50 SS bolts" doesn't look much like "Hex bolt M12 x 50mm stainless steel A2". In 32 of the 53, its best guess was already the right product, but it wasn't confident enough to say so.
+## When a person needs to step in
 
-Lowering the confidence threshold would let more orders through, but it would also let through the wrong guesses. The matcher needs to understand sizes, finishes and trade terms instead.
+One doubtful line holds the whole order, because a part-created order is harder to fix than one that hasn't started. A reviewer works from the command line, where they can see why each line was held and the closest products.
+
+They can't simply accept a guess. Each held line needs a product code and quantity, or has to be dropped, before the order can be approved. Every decision is recorded with who made it.
 
 ## Creating the order safely
 
-The orders are meant for an ERP, the system a supplier runs its sales and stock on. I built a small mock one with FastAPI and SQLite:
+Clear and approved orders go to an ERP, the system a supplier runs its sales and stock on. For now that's a small mock one I built with FastAPI and SQLite. I designed the connection for things going wrong:
 
+- If the ERP or the LLM service is down, the order is kept and retried on the next run.
 - Sending the same purchase order twice returns the original order instead of creating a second.
-- Sending the same order number with different lines is refused.
+- The same order number with different lines is refused and goes to a person.
 - Every product code is checked again, so an invented one can't get in.
 
 ## What's next
 
-- Teach the matcher trade shorthand.
-- Connect the pipeline to the mock ERP. Both work, but orders aren't submitted automatically yet.
-- Score the LLM on the 20 orders I've kept aside, which I'm not using for tuning.
+- Score the LLM on the 20 orders I've kept aside.
+- Test it on trade shorthand it hasn't seen.
 
-The test orders are generated from templates, and the PDFs contain real text instead of scans. Real orders will be messier, so I expect these scores to be flattering.
-
-Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent)
+Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent/tree/dev)
