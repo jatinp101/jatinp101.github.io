@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-title: "Order Intake AI Agent"
+title: "AI Order-Intake Workflow"
 permalink: projects/order-intake-ai-agent
 # All dates must be YYYY-MM-DD format!
 date: 2026-12-29
