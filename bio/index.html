@@ -19,6 +19,13 @@ title: CV
     <ul>{% for h in job.highlights %}<li>{{ h.text }}</li>{% endfor %}</ul>
   </section>
   {% endfor %}
+  <h2>Projects</h2>
+  {% for p in site.data.bio.projects %}
+  <section class="cv-job">
+    <h3><a href="{{ p.url }}">{{ p.name }}</a></h3><p class="meta">{{ p.meta }}</p>
+    <ul>{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
   <h2>Skills</h2>
   {% include skills.html %}
   <h2>Education</h2>

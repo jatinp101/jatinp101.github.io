@@ -49,19 +49,29 @@ Accepting weaker matches would have let wrong products through, since M16 and M1
 
 ## Results so far
 
+I tuned the pipeline on the 40 development orders, then scored it on the 20 I'd kept aside:
+
+| Held-out set: 20 orders, 74 lines | Regex | LLM |
+|---|---|---|
+| Lines handled correctly | 59 (80%) | 69–73 (93–99%) |
+| Orders passed with no human | 13 | 13–14 |
+| Passed orders that were wrong | 5 | 0 |
+
 | Development set: 40 orders, 149 lines | Regex | LLM |
 |---|---|---|
 | Lines handled correctly | 98 (66%) | 147–149 (99–100%) |
 | Orders passed with no human | 23 | 23–24 |
 | Passed orders that were wrong | 7 | 0 |
 
-A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review. The LLM figures are the range over six runs.
+A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review. The LLM figures are the range over three runs on the held-out set and six on the development set.
 
-Both versions use the new matcher and pass about the same number of orders. The difference is that 7 of the regex version's 23 were wrong. In one, it read "twenty" elbows, missed the later change to 25, and passed the order anyway. A held order costs someone a few minutes, but a wrong order that looks right can go all the way to the customer.
+Both versions use the new matcher and pass about the same number of orders. The difference is that the regex version passed 12 wrong orders across the two sets, and the LLM passed none. In one, the regex version read "twenty" elbows, missed the later change to 25, and passed the order anyway. A held order costs someone a few minutes, but a wrong order that looks right can go all the way to the customer.
 
-24 is also the most that should go through. The other 16 orders each contain a line that nobody could resolve without asking the customer.
+The LLM still made mistakes on the held-out orders, mostly with shorthand such as "B32 breakers SP", but every one was held for a person.
 
-**I expect lower scores on real orders.** The test orders are generated from templates, and I wrote the shorthand table knowing those templates, so shorthand it hasn't seen is still untested. The PDFs also contain real text instead of scans.
+The most that should go through is 15 held-out orders and 24 development orders. The rest each contain a line that nobody could resolve without asking the customer.
+
+**I expect lower scores on real orders.** The test orders are generated from templates, and I wrote the shorthand table knowing those templates, so neither set tests shorthand it hasn't seen. The PDFs also contain real text instead of scans.
 
 ## When a person needs to step in
 
@@ -80,7 +90,7 @@ Clear and approved orders go to an ERP, the system a supplier runs its sales and
 
 ## What's next
 
-- Score the LLM on the 20 orders I've kept aside.
+- Find out why some shorthand is still held, such as "B32 breakers SP".
 - Test it on trade shorthand it hasn't seen.
 
-Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent/tree/dev)
+Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent)

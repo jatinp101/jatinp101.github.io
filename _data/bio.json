@@ -62,6 +62,18 @@
       ]
     }
   ],
+  "projects": [
+    {
+      "name": "AI Order-Intake Workflow",
+      "meta": "Personal project, in progress · Python, OpenAI API, FastAPI, SQLite",
+      "url": "https://jatinp101.github.io/projects/order-intake-ai-agent",
+      "highlights": [
+        "Built an LLM pipeline that turns emailed and PDF purchase orders into sales orders in a mock ERP, sending uncertain lines to human review.",
+        "Built an eval suite of 60 synthetic orders. On the 20 held-out orders, lines handled correctly rose from 80% (regex baseline) to 93–99%, and wrong orders passed automatically fell from 5 to 0.",
+        "Added guardrails against invented products, embedded instructions and duplicate orders, backed by 56 automated tests."
+      ]
+    }
+  ],
   "skills": [
     { "name": "Languages", "keywords": ["Java", "JavaScript", "Python", "SQL", "ABAP", "Groovy", "Salesforce Apex", "Kotlin", "C/C++", "Bash"] },
     { "name": "Integration & platforms", "keywords": ["Veeva Vault (Java SDK, VAPIL)", "REST APIs", "SAP Integration Suite (CPI)", "SAP BTP", "SAP Datasphere", "MuleSoft", "Salesforce"] },
