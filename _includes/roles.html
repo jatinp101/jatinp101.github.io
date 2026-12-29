@@ -1,0 +1,1 @@
+{% for role in include.job.roles %}<p class="role"><strong>{{ role.position }}</strong>{% if include.job.roles.size > 1 %} <span class="meta">{{ role.dates }}</span>{% endif %}</p>{% endfor %}

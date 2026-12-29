@@ -1,0 +1,46 @@
+{% assign me = site.data.bio.basics %}
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1>I build the integrations enterprise systems depend on.</h1>
+    <div class="person">
+      <img src="{{ "/images/jatin-pandya-face.jpg" | relative_url }}" width="96" height="96" alt="{{ me.name }}">
+      <p><strong>{{ me.name }}</strong><br>{{ me.label }}<br>{{ me.employer }}, {{ me.location.city }}</p>
+    </div>
+    <p class="actions">
+      <a class="button" href="mailto:{{ me.email }}">Email me</a>
+      <a href="{{ me.profiles[0].url }}">LinkedIn</a>
+      <a href="{{ '/bio/' | relative_url }}">CV</a>
+    </p>
+  </div>
+  <figure class="map">
+    <figcaption class="sr-only">Map of systems Jatin has connected. Salesforce CRM and client systems connect to Veeva Vault through the Vault SDK and REST APIs. SAP and third-party data pass through SAP Datasphere to curated tables and SFTP.</figcaption>
+    <svg class="map-wide" viewBox="0 0 600 410" aria-hidden="true">
+      <path class="line a" pathLength="1" d="M60 70H160Q175 70 185 80L215 110Q225 120 240 120H540"/>
+      <path class="line a" pathLength="1" d="M60 170H160Q175 170 185 160L215 130Q225 120 240 120"/>
+      <path class="line b" pathLength="1" d="M60 260H160Q175 260 185 270L215 300Q225 310 240 310H540"/>
+      <path class="line b" pathLength="1" d="M60 360H160Q175 360 185 350L215 320Q225 310 240 310"/>
+      <path class="link-out" d="M300 120V310"/>
+      <g class="stop"><circle cx="60" cy="70" r="9"/><circle cx="60" cy="170" r="9"/><circle cx="60" cy="260" r="9"/><circle cx="60" cy="360" r="9"/><circle cx="540" cy="120" r="9"/><circle cx="540" cy="310" r="9"/></g>
+      <g class="hub"><circle cx="300" cy="120" r="15"/><circle cx="300" cy="310" r="15"/></g><path class="link-in" d="M300 120V310"/>
+      <text x="50" y="46">Salesforce CRM</text><text x="50" y="146">Client systems</text>
+      <text x="50" y="236">SAP</text><text x="50" y="336">Third-party data</text>
+      <text x="300" y="84" text-anchor="middle">Vault SDK, REST</text><text x="300" y="352" text-anchor="middle">SAP Datasphere</text>
+      <text x="550" y="154" text-anchor="end">Veeva Vault</text><text x="550" y="286" text-anchor="end">Curated tables, SFTP</text>
+      <text class="mine" x="326" y="221">My work</text>
+    </svg>
+    <svg class="map-narrow" viewBox="0 0 340 380" aria-hidden="true">
+      <path class="line a" pathLength="1" d="M20 50H58Q68 50 75 57L111 93Q118 100 128 100H320"/>
+      <path class="line a" pathLength="1" d="M20 150H58Q68 150 75 143L111 107Q118 100 128 100"/>
+      <path class="line b" pathLength="1" d="M20 235H58Q68 235 75 242L111 278Q118 285 128 285H320"/>
+      <path class="line b" pathLength="1" d="M20 335H58Q68 335 75 328L111 292Q118 285 128 285"/>
+      <path class="link-out" d="M175 100V285"/>
+      <g class="stop"><circle cx="20" cy="50" r="8"/><circle cx="20" cy="150" r="8"/><circle cx="20" cy="235" r="8"/><circle cx="20" cy="335" r="8"/><circle cx="320" cy="100" r="8"/><circle cx="320" cy="285" r="8"/></g>
+      <g class="hub"><circle cx="175" cy="100" r="13"/><circle cx="175" cy="285" r="13"/></g><path class="link-in" d="M175 100V285"/>
+      <text x="12" y="28">Salesforce CRM</text><text x="12" y="176">Client systems</text>
+      <text x="12" y="214">SAP</text><text x="12" y="361">Third-party data</text>
+      <text x="175" y="72" text-anchor="middle">Vault SDK, REST</text><text x="175" y="322" text-anchor="middle">SAP Datasphere</text>
+      <text x="328" y="131" text-anchor="end">Veeva Vault</text><text x="328" y="264" text-anchor="end">Tables, SFTP</text>
+      <text class="mine" x="198" y="198">My work</text>
+    </svg>
+  </figure>
+</section>

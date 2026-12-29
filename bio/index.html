@@ -1,5 +1,26 @@
 ---
 layout: bio
+title: CV
 ---
-
-{% include {{ site.theme-bio }} %}
+{% assign me = site.data.bio.basics %}
+<div class="cv">
+  <header>
+    <h1>{{ me.name }}</h1>
+    <p>{{ me.location.city }}, {{ me.location.region }} · <a href="mailto:{{ me.email }}">{{ me.email }}</a>{% for p in me.profiles %} · <a href="{{ p.url }}">{{ p.network }}</a>{% endfor %}</p>
+    <p class="actions no-print"><a class="button" href="{{ '/files/jatin-pandya-cv.pdf' | relative_url }}">Download PDF</a></p>
+  </header>
+  <h2>Summary</h2>
+  <p>{{ me.summary }}</p>
+  <h2>Experience</h2>
+  {% for job in site.data.bio.work %}
+  <section class="cv-job">
+    <h3>{{ job.company }}</h3><p class="meta">{{ job.location }} · {{ job.dates }}</p>
+    {% include roles.html job=job %}
+    <ul>{% for h in job.highlights %}<li>{{ h.text }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+  <h2>Skills</h2>
+  {% include skills.html %}
+  <h2>Education</h2>
+  {% include education.html %}
+</div>

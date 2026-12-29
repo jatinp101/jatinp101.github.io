@@ -10,7 +10,8 @@ labels:
   - UH Manoa
   - Software Engineering
   - Education
-summary: For my EE 396 project I created an instance of RadGrad for Computer Engineering major's at UH Manoa.
+thumb: /images/thumbs/radgrad-ceng.jpg
+summary: Set up and deployed a version of the RadGrad degree-planning platform for Computer Engineering majors at UH Manoa. EE 396 project.
 ---
 
 <img class="ui image" src="../images/radgrad-ceng.png">
@@ -21,7 +22,7 @@ RadGrad is a platform that improves the experience STEM students have navigating
 
 ## How was RadGrad CENG instance created?
 
-RadGrad CENG instance was created by first figuring out what needed to be in the database(Opportunities, Classes, Interests, and Career Goals). I was able to find this information by looking at the ECE department website and compiling information related to CENG and putting it into an Excel Spreadsheet. The next thing I did was transfer it to the documentation with what will be in the database. Finally, I ended up creating the instance of RadGrad CENG using a fixture of Computer Engineering that was created a fair bit ago. From there the next thing I did was deploy it to: <a href="radgrad-comp-eng.design">radgrad-comp-eng.design</a> . 
+RadGrad CENG instance was created by first figuring out what needed to be in the database(Opportunities, Classes, Interests, and Career Goals). I was able to find this information by looking at the ECE department website and compiling information related to CENG and putting it into an Excel Spreadsheet. The next thing I did was transfer it to the documentation with what will be in the database. Finally, I ended up creating the instance of RadGrad CENG using a fixture of Computer Engineering that was created a fair bit ago. From there the next thing I did was deploy it to: radgrad-comp-eng.design (no longer online). 
 
 ## Challenges 
 

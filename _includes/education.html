@@ -1,0 +1,3 @@
+{% for e in site.data.bio.education %}
+<div class="school"><h3>{{ e.studyType }} {{ e.area }}</h3><p>{{ e.institution }}, {{ e.year }}<br><span class="meta">GPA {{ e.gpa }}. {{ e.notes }}</span></p></div>
+{% endfor %}

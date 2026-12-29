@@ -1,0 +1,17 @@
+<section id="work" class="band">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    {% for item in site.data.work %}
+    <article class="job">
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p class="meta">{{ item.org }}</p>
+        <p>{{ item.text }}</p>
+      </div>
+      <ol class="flow">
+        {% for step in item.steps %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </div>
+</section>

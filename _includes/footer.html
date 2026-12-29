@@ -1,5 +1,8 @@
-<!-- Always create iframes to embed videos if present. See: http://semantic-ui.com/modules/embed.html -->
-
-<script>
-  $('.ui.embed').embed();
-</script>
+{% assign me = site.data.bio.basics %}
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p><a href="mailto:{{ me.email }}">{{ me.email }}</a></p>
+    <p class="actions">{% for p in me.profiles %}<a href="{{ p.url }}">{{ p.network }}</a>{% endfor %}<a href="{{ '/files/jatin-pandya-cv.pdf' | relative_url }}">Download CV (PDF)</a></p>
+  </div>
+</footer>

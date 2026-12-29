@@ -1,0 +1,15 @@
+<section id="experience" class="wrap">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    {% for job in site.data.bio.work %}
+    <li>
+      <div class="when"><h3>{{ job.company }}</h3><p class="meta">{{ job.dates }}<br>{{ job.location }}</p></div>
+      <div>
+        {% include roles.html job=job %}
+        <ul>{% for h in job.highlights %}{% if h.home %}<li>{{ h.text }}</li>{% endif %}{% endfor %}</ul>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p><a href="{{ '/bio/' | relative_url }}">Read the full CV</a></p>
+</section>

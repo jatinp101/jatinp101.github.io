@@ -1,0 +1,13 @@
+{% assign project_pages = site.pages | where: "type", "project" | sort: "date" | reverse %}
+<ul class="projects">
+  {% for p in project_pages %}{% unless p.draft or p.listed == false %}
+  <li>
+    <a href="{{ p.url | relative_url }}">
+      <img src="{{ p.thumb | relative_url }}" width="800" height="450" alt="" loading="lazy">
+      <h3>{{ p.short_title | default: p.title }}</h3>
+    </a>
+    <p>{{ p.summary }}</p>
+    <p class="meta">{{ p.date | date: "%Y" }} · {{ p.labels | join: ", " }}</p>
+  </li>
+  {% endunless %}{% endfor %}
+</ul>

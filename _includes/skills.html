@@ -1,0 +1,3 @@
+<dl class="skills">
+  {% for group in site.data.bio.skills %}<div><dt>{{ group.name }}</dt><dd>{{ group.keywords | join: ", " }}</dd></div>{% endfor %}
+</dl>

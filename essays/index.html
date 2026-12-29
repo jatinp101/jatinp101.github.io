@@ -1,5 +1,10 @@
 ---
 layout: essays
+title: Essays
 ---
-
-{% include {{ site.theme-essays }} %}
+<h1>Essays</h1>
+<p>Written in 2020 for a software engineering course at the University of Hawaii at Manoa.</p>
+{% assign essay_pages = site.pages | where: "type", "essay" | sort: "date" | reverse %}
+<ul>
+  {% for e in essay_pages %}{% unless e.draft %}<li><a href="{{ e.url | relative_url }}">{{ e.title }}</a></li>{% endunless %}{% endfor %}
+</ul>

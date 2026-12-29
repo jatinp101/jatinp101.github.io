@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Moving clients from Salesforce to Vault",
+    "org": "Veeva Systems",
+    "text": "Reverse-engineered existing Apex code and customisations, then redesigned them as Vault SDK solutions.",
+    "steps": ["Salesforce-based CRM", "Apex redesigned with the Vault SDK", "Veeva Vault"]
+  },
+  {
+    "title": "Connecting Vault to client systems",
+    "org": "Veeva Systems",
+    "text": "Led 10 integrations end to end, from technical scoping to production.",
+    "steps": ["Client infrastructure", "Vault Java SDK, VAPIL, REST, Python", "Veeva Vault"]
+  },
+  {
+    "title": "One pipeline for SAP and third-party data",
+    "org": "EY",
+    "text": "Designed the pipeline that merged both sources into curated tables for a downstream SFTP process.",
+    "steps": ["SAP and third-party data", "SAP Datasphere pipeline", "Curated tables, then SFTP"]
+  },
+  {
+    "title": "Call Limits for the Italian market",
+    "org": "Veeva Systems",
+    "text": "Built and shipped as part of Veeva's core product, to meet Italian market requirements on how often reps can call.",
+    "steps": ["Rep call", "Call frequency check", "Italian market limit enforced"]
+  }
+]
