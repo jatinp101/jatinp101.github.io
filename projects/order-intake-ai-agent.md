@@ -167,4 +167,4 @@ The pipeline works from start to finish on test data, but it isn't ready for rea
 - **Track what matters:** how many orders are held and why, how long reviews take, and what each order costs to process.
 - **Catch problems early** by fixing the versions of the libraries it uses and running the tests on every code change.
 
-Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent/tree/dev)
+Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent)
