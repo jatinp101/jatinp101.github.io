@@ -41,6 +41,58 @@ I built two ways to read an order. The first uses only regular expressions, to s
 
 The LLM doesn't choose the product. Ordinary code does that, so every match can be traced and tested. The code also checks that each line and product code the LLM returns is really in the document. That helps if a document contains hidden instructions, because a line the LLM was tricked into adding won't match the text.
 
+## Reading attachments
+
+Part of an order can be in an attachment, so an email isn't finished until everything in it is accounted for. The rule is that **nothing goes through half-read**:
+
+| What's in the email | What happens |
+|---|---|
+| PDFs, text files and attached emails | Read together with the email |
+| Excel and Word files, photos and scanned pages | The order is held |
+| Locked or damaged files | The order is held |
+| Small logos, contact cards and signature files | Ignored |
+{: .pairs}
+
+If something couldn't be read, the reviewer has to confirm that they checked the original before approving the order, and that is recorded.
+
+Reading more brings a new risk, because an email and its attachment can list the same items. The LLM is told to count a repeated item once. As a backstop, ordinary code holds the order if the same product still appears twice.
+
+I made three emails to try this out. They aren't part of the scored orders below, and nothing was sent to ERPNext.
+
+### An order split between email and attachment
+
+<figure>
+  <img class="doc" src="../images/order-intake-attachment.png" width="1120" height="1334" loading="lazy" alt="Email from Kestrel Plumbing &amp; Heating, PO 46001, saying the order is attached and asking to add 2 boxes of M8 BZP washers. The attached PDF lists 25 of 22mm 90 elbows, 2 boxes of 15 mil copper pipe 3m and 12 of B32 breakers SP.">
+  <figcaption>Three lines are in the PDF, and the fourth is only in the email.</figcaption>
+</figure>
+
+| Where it was written | Matched line |
+|---|---|
+| PDF: 22mm 90 elbows, 25 each | 25 × Copper end feed elbow 22mm 90 degree |
+| PDF: 15 mil copper pipe 3m, 2 boxes | 20 × Copper tube 15mm x 3m |
+| PDF: B32 breakers SP, 12 each | 12 × MCB single pole 32A type B 6kA |
+| Email: 2 boxes of M8 BZP washers | 200 × Flat washer M8 form A zinc plated |
+{: .pairs}
+
+**Result:** cleared, with all four lines correct in each of three runs.
+
+### An email and attachment that disagree
+
+<figure>
+  <img class="doc" src="../images/order-intake-conflict.png" width="1120" height="1186" loading="lazy" alt="Email from Northgate Fit-Out, PO 46002, ordering 20 M10x50 SS bolts and 50 M10 SS nuts. The attached purchase order lists 25 bolts and 50 nuts.">
+  <figcaption>The email asks for 20 bolts, but the attached order says 25.</figcaption>
+</figure>
+
+**Result:** held for review in all 12 runs. The reason given in one was "The email says 20, but the attached purchase order says 25; the correct quantity needs confirmation."
+
+This one isn't solved, though. When I changed the email to say "To confirm, it's 20", the LLM sometimes took that as the final answer, and 4 of 12 runs cleared the order for 20 without asking anyone. That check needs to move from the LLM into ordinary code.
+
+### An attachment it can't read
+
+The third email orders 10 breakers and says "The rest of the order is in the spreadsheet", with an Excel file attached.
+
+**Result:** held for review in all three runs, with the reason "can't read this type of attachment: order-46003.xlsx". The 10 breakers were matched, but the order can't be approved until someone confirms they've checked the original.
+
 ## Matching the product
 
 My first matcher picked the product with the most similar spelling. With the LLM reading the orders, only 2 of 40 went through without a person. Most of the lines held needlessly were trade shorthand, because "M12x50 SS bolts" doesn't look much like "Hex bolt M12 x 50mm stainless steel A2".
@@ -109,15 +161,15 @@ I tuned the pipeline on the 40 development orders, then scored it on the 20 I'd 
 
 | Development set: 40 orders, 149 lines | Regex | LLM |
 |---|---|---|
-| Lines handled correctly | 98 (66%) | 149 (100%) |
-| Orders passed with no human | 23 | 24 |
+| Lines handled correctly | 98 (66%) | 147–149 (99–100%) |
+| Orders passed with no human | 23 | 23–24 |
 | Passed orders that were wrong | 7 | 0 |
 
-A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review. I ran the LLM three times on each set. The held-out figures are the range, and the development figures were the same each time.
+A line counts as correct if the product and quantity are right, or if it couldn't be resolved and went to review. I ran the LLM three times on each set, and its figures show the range.
 
 Both versions use the new matcher and pass about the same number of orders. The difference is that the regex version passed 12 wrong orders across the two sets, and the LLM passed none. In one, the regex version read "twenty" elbows, missed the later change to 25, and passed the order anyway. A held order costs someone a few minutes, but a wrong order that looks right can go all the way to the customer.
 
-The LLM still made mistakes on the held-out orders, mostly with shorthand such as "B32 breakers SP", but every one was held for a person. I've since fixed a matching problem behind that kind of mistake, so the development scores include the fix and the held-out scores don't. I've now seen where the held-out orders went wrong, so a fair new score needs new orders.
+The LLM still made mistakes on the held-out orders, mostly with shorthand such as "B32 breakers SP", but every one was held for a person. I've since fixed a matching problem behind that kind of mistake, and added reading attachments. The development scores include those changes and the held-out scores don't. I've now seen where the held-out orders went wrong, so a fair new score needs new orders.
 
 The most that should go through is 15 held-out orders and 24 development orders. The rest each contain a line that nobody could resolve without asking the customer.
 
@@ -145,15 +197,19 @@ I ran the development orders through it twice. That created 23 draft orders in a
 
 The pipeline works from start to finish on test data, but it isn't ready for real customer orders. This is what I'd work on, starting with the most important.
 
-### Read everything the customer sends
+### Catch conflicting quantities in code
 
-- **Email attachments.** They're ignored today. If an email lists items in both its text and an attachment, the attached ones are missed without warning, so this has to come first.
-- **Scanned PDFs and HTML-only emails.** These go to a person for now. Scans would need text recognition, and its mistakes would need the same checks as the LLM's.
+If an email and its attachment give different quantities for the same product, the order should always be held, however the email is worded. Today that depends on the LLM noticing.
 
 ### Test it on harder orders
 
-- **New orders.** I've seen where the current held-out orders went wrong, so a fair score needs a fresh set, including shorthand the pipeline has never met.
-- **Real orders.** Even a small set, with customer details removed, would show more than any number of generated ones.
+- **Real orders.** This comes first, with a person checking every draft. Even a small set would show more than any number of generated ones.
+- **New test orders.** I've seen where the current held-out orders went wrong, so a fair score needs a fresh set. It should include shorthand the pipeline has never met, and orders with attachments, which my automated tests cover but these scores don't.
+
+### Read more kinds of document
+
+- **Excel and Word files, photos and scans.** These go to a person for now. Photos and scans would need text recognition, and its mistakes would need the same checks as the LLM's.
+- **Emails with several purchase orders.** These also go to a person. The pipeline could split them into separate orders.
 
 ### Make review faster
 

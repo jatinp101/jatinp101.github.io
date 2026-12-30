@@ -70,7 +70,7 @@
       "highlights": [
         "Built an LLM pipeline that turns emailed and PDF purchase orders into draft sales orders in ERPNext, holding any order with an uncertain line for human review.",
         "Built an eval suite of 60 synthetic orders. On the 20 held-out orders, lines handled correctly rose from 80% (regex baseline) to 93–99%, and wrong orders passed automatically fell from 5 to 0.",
-        "Added guardrails against invented products, embedded instructions and duplicate orders, backed by 78 automated tests."
+        "Added guardrails against invented products, embedded instructions and duplicate orders, backed by 93 automated tests."
       ]
     }
   ],
