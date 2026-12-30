@@ -109,6 +109,12 @@ section.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1f
 .prose th:not(:first-child), .prose td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .prose li { margin-bottom: .4rem; max-width: 65ch; }
 .prose .flow li { margin-bottom: 0; }
+.prose figure { margin: 1.5rem 0; }
+.prose figure img { margin: 0; }
+.prose .doc { width: 35rem; }
+.prose figcaption { color: var(--muted); font-size: 1rem; margin-top: .5rem; }
+.prose h3 { font-size: 1.2rem; }
+.prose .pairs :is(th, td) { width: 50%; text-align: left; }
 .prose .tiny, .prose .small { max-width: 10rem; }
 .prose .medium { max-width: min(100%, 22rem); }
 

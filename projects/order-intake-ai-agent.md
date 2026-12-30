@@ -47,6 +47,56 @@ My first matcher picked the product with the most similar spelling. With the LLM
 
 Accepting weaker matches would have let wrong products through, since M16 and M12 bolts look almost the same as text. So I replaced similarity with a stricter rule: **a product matches only if it has every size and word the customer wrote, and no other product does.** Shorthand is translated first, and small spelling slips are corrected, but never in sizes. If several products fit, or none, a person decides.
 
+## Three example orders
+
+These are three of my development orders, with what the pipeline did when connected to ERPNext. The companies are made up.
+
+### An email that changes its mind
+
+<figure>
+  <img class="doc" src="../images/order-intake-email.png" width="1120" height="992" loading="lazy" alt="Email from Kestrel Plumbing &amp; Heating, order PO 45182. It lists 1 box of 15 mil copper pipe 3m, a dozen C6 breakers SP and five Hex bolt M10 x 50mm zinc plated, then says: Sorry, one change: make the M10x50 BZP bolts 10 instead of 5.">
+  <figcaption>The bolts are described one way in the list and another way in the correction.</figcaption>
+</figure>
+
+| Customer wrote | Line on the draft order |
+|---|---|
+| 1 box of 15 mil copper pipe 3m | 10 × Copper tube 15mm x 3m |
+| a dozen C6 breakers SP | 12 × MCB single pole 6A type C 6kA |
+| five Hex bolt M10 x 50mm zinc plated, later changed to 10 | 10 × Hex bolt M10 x 50mm zinc plated |
+{: .pairs}
+
+**Result:** draft order created. A box of this pipe holds 10, and the correction was applied to the right line.
+
+<figure>
+  <a href="../images/order-intake-erpnext.png"><img src="../images/order-intake-erpnext.png" width="1483" height="1318" loading="lazy" alt="Draft sales order SAL-ORD-2026-00013 in ERPNext for Kestrel Plumbing &amp; Heating, created by Intake agent, with delivery on 14 January 2027. It has 10 copper tubes, 12 circuit breakers and 10 hex bolts, totalling 105 pounds."></a>
+  <figcaption>The draft in my test ERPNext, waiting for a person to submit it. "Needed by the 14th" became 14 January 2027, and the prices are ERPNext's own. Select the image to view it full size.</figcaption>
+</figure>
+
+### A PDF with typos and shorthand
+
+<figure>
+  <img class="doc" src="../images/order-intake-pdf.png" width="1120" height="815" loading="lazy" alt="PDF purchase order PO 45070 from Northgate Fit-Out with six lines, including C6 breakers SP, MCB single ploe 32A tpye B 6kA and Hex bolt M6 x 80mm staniless setel A2.">
+  <figcaption>Six lines that mix shorthand, clean descriptions and spelling mistakes.</figcaption>
+</figure>
+
+| Customer wrote | Line on the draft order |
+|---|---|
+| MCB single ploe 32A tpye B 6kA, 25 each | 25 × MCB single pole 32A type B 6kA |
+| M10x30 SS bolts, 50 each | 50 × Hex bolt M10 x 30mm stainless steel A2 |
+| 2.5mm T&E 50m, 20 each | 20 × Twin and earth cable 6242Y 2.5mm2 50m drum |
+{: .pairs}
+
+**Result:** draft order created, with all six lines correct. Three are shown here.
+
+### An order that needs a person
+
+<figure>
+  <a href="../images/order-intake-review.png"><img src="../images/order-intake-review.png" width="1520" height="1312" loading="lazy" alt="Review screen for order PO 45084. Five lines are marked OK. The line five M10 flat washers is held because 2 products fit, with a list of the closest products, starting with the zinc plated and stainless steel M10 washers."></a>
+  <figcaption>What the reviewer sees, with colour added and the history left out. Select the image to view it full size.</figcaption>
+</figure>
+
+**Result:** held for review. The customer asked for "five M10 flat washers", but the catalogue has them in zinc plated and stainless steel. Five of the six lines are clear, including a late change from 20 elbows to 25, but only the customer can settle the washers.
+
 ## Results so far
 
 I tuned the pipeline on the 40 development orders, then scored it on the 20 I'd kept aside:
@@ -91,13 +141,30 @@ I ran the development orders through it twice. That created 23 draft orders in a
 - **Unclear delivery dates are flagged.** "By the 14th" becomes a real date. "ASAP" gets a placeholder and a note asking someone to check it.
 - **Outages don't lose orders.** If the ERP or the LLM service is down, the order is kept and retried on the next run.
 
-## What's next
+## What I'd improve next
 
-It works from start to finish on test data, but it isn't ready for real customer orders:
+The pipeline works from start to finish on test data, but it isn't ready for real customer orders. This is what I'd work on, starting with the most important.
 
-- Read email attachments. They're ignored today, so if an email lists items in both its text and an attachment, the attached ones are missed without warning. This comes first.
-- Read scanned PDFs and HTML-only emails, which go to a person for now.
-- Take orders from an inbox instead of a folder, and give reviewers something easier than a command line.
-- Score it on new orders, with trade shorthand it hasn't seen.
+### Read everything the customer sends
+
+- **Email attachments.** They're ignored today. If an email lists items in both its text and an attachment, the attached ones are missed without warning, so this has to come first.
+- **Scanned PDFs and HTML-only emails.** These go to a person for now. Scans would need text recognition, and its mistakes would need the same checks as the LLM's.
+
+### Test it on harder orders
+
+- **New orders.** I've seen where the current held-out orders went wrong, so a fair score needs a fresh set, including shorthand the pipeline has never met.
+- **Real orders.** Even a small set, with customer details removed, would show more than any number of generated ones.
+
+### Make review faster
+
+- **Draft the question to the customer.** In 16 of the 40 development orders, only the customer could settle a line. The pipeline already knows why each line was held, so it could write "Do you want the M10 washers in zinc plated or stainless steel?" for a person to check and send.
+- **Learn from corrections.** Every reviewer decision is already recorded. When people keep matching the same wording to the same product, the pipeline could suggest adding it to the shorthand table, with a person approving each addition.
+- **Replace the command line.** A simple web page showing the original document beside the extracted lines would suit a sales team better.
+
+### Run it day to day
+
+- **Take orders from an inbox** instead of a folder.
+- **Track what matters:** how many orders are held and why, how long reviews take, and what each order costs to process.
+- **Catch problems early** by fixing the versions of the libraries it uses and running the tests on every code change.
 
 Source: [jatinp101/Order-Intake-AI-Agent](https://github.com/jatinp101/Order-Intake-AI-Agent/tree/dev)
